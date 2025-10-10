@@ -14,7 +14,7 @@ class Facing(Enum):  # Facing 我们定义为一个枚举类，用于定义方�
 
 
 class Grid():
-    def __init__(self, width: int, height: int, enemy_pos: tuple):  # DO NOT EDIT THIS METHOD
+    def __init__(self, width: int, height: int, enemy_pos: tuple):  # DO NOT EDIT THIS METHODt
         self.width: int = width
         self.height: int = height
         self._current_pos: tuple = (0, 0)
