@@ -30,15 +30,15 @@ class Grid():
         return self._current_pos
 
     @current_pos.setter
-    def current_pos(self,value:tuple[int,int]) -> None:
-        if not isinstance(value,tuple) or len (value)!=2:
+    def current_pos(self, value: tuple[int, int]) -> None:
+        if not isinstance(value, tuple) or len(value) != 2:
             raise TypeError
-        x=int(value[0])
-        y=int(value[1])
-        x=max(0,min(x,self.width))
-        y=max(0,min(y,self.height))
-        self._current_pos = (x,y)
-      
+        x = int(value[0])
+        y = int(value[1])
+        x = max(0, min(x, self.width))
+        y = max(0, min(y, self.height))
+        self._current_pos = (x, y)
+
         """current_pos 属性的 setter（作为第 1 题留空）
 
         要求：
@@ -47,97 +47,79 @@ class Grid():
           - 将 x, y 强制转换为 int ，检查是否超出了宽高范围，如果任何一个超出则将其限制在最大宽高范围即可&
           - 处理后存入 self._current_pos
         """
-        pass  # TODO: Question 1
+        # TODO: Question 1
 
     def move_forward(self) -> Tuple[int, int]:  # type: ignore
-        x,y=self.current_pos
-        if self.current_direction==Facing.RIGHT:
-            new_pos: tuple = (x+1,y)
-        elif self.current_direction==Facing.LEFT:
-            new_pos: tuple = (x-1,y)
-        elif self.current_direction==Facing.UP:
-            new_pos: tuple = (x,y+1)
-        else: 
-            new_pos: tuple = (x,y-1)
-        self._current_pos=new_pos
+        x, y = self.current_pos
+        if self.current_direction == Facing.RIGHT:
+            new_pos: tuple = (x+1, y)
+        elif self.current_direction == Facing.LEFT:
+            new_pos: tuple = (x-1, y)
+        elif self.current_direction == Facing.UP:
+            new_pos: tuple = (x, y+1)
+        else:
+            new_pos: tuple = (x, y-1)
+        self._current_pos = new_pos
         return self._current_pos
-        
-        
-        
-        
-        
+
         '''
         让机器人向当前方向走一格
         返回新的坐标 (x,y) 同时更新成员变量
         利用好上面的 setter
         以右为X轴正方向，上为Y轴正方向
         '''
-        pass  # TODO: Question 2
 
     def turn_left(self) -> Facing:  # type: ignore
         direction_map = {
-        Facing.RIGHT: Facing.UP,
-        Facing.UP: Facing.LEFT,
-        Facing.LEFT: Facing.DOWN,
-        Facing.DOWN: Facing.RIGHT}
+            Facing.RIGHT: Facing.UP,
+            Facing.UP: Facing.LEFT,
+            Facing.LEFT: Facing.DOWN,
+            Facing.DOWN: Facing.RIGHT}
         self.current_direction = direction_map[self.current_direction]
         return self.current_direction
-        
-        
+
         '''
         让机器人逆时针转向
         返回一个新方向 (Facing.UP/DOWN/LEFT/RIGHT)
         '''
-        pass  # TODO: Question 3a
 
     def turn_right(self) -> Facing:  # type: ignore
         direction_map2 = {
-        Facing.RIGHT: Facing.DOWN,
-        Facing.DOWN: Facing.LEFT,
-        Facing.LEFT: Facing.UP,
-        Facing.UP: Facing.RIGHT}
+            Facing.RIGHT: Facing.DOWN,
+            Facing.DOWN: Facing.LEFT,
+            Facing.LEFT: Facing.UP,
+            Facing.UP: Facing.RIGHT}
         self.current_direction = direction_map2[self.current_direction]
         return self.current_direction
         '''
         让机器人顺时针转向
         '''
-        pass  # TODO: Question 3b
 
     def find_enemy(self) -> bool:  # type: ignore
-        if self.current_pos==self.enemy_pos :
+        if self.current_pos == self.enemy_pos:
             return True
-        return False
-        
+        else:
+            return False
+
         '''
         如果找到敌人（机器人和敌人坐标一致)，就返回true
         '''
-        pass  # TODO: Question 4
 
     def record_position(self, step: int) -> None:
-        if not isinstance(step,int):
+        if not isinstance(step, int):
             raise TypeError
-        self.position_history[step]=self.current_pos
-        
+        # 将当前位置记录到 position_history 字典中
+        self.position_history[step] = self.current_pos
         '''
         将当前位置记录到 position_history 字典中
         键(key)为步数 step，值(value)为当前坐标 self.current_pos
         例如：step=1 时，记录 {1: (0, 0)}
         '''
-        pass  # TODO: Question 5a
 
     def get_position_at_step(self, step: int) -> tuple:  # type: ignore
-        if step in self.position_history[step]:
-            return self.position_history[step]
-        else:
-            None
+        return self.position_history.get(step, None)
 
-        '''
-        从 position_history 字典中获取指定步数的坐标
-        如果该步数不存在，返回 None
-        '''
-        pass  # TODO: Question 5b
-
-
+        
 """
 在这里你需要实现 AdvancedGrid 类，继承自 Grid 类，并添加以下功能：
 1. 追踪移动步数
@@ -160,20 +142,20 @@ class Grid():
     返回：曼哈顿距离值
 
 """
-# TODO: Question 6
+
+
 class AdvancedGrid(Grid):
-    def __init__(self,width:int,height:int,enemy_pos:tuple):
-        super().__init__(width,height,enemy_pos)
-        self.step: int=0
-    def move_forward(self)->tuple[int,int]:
-        new_pos=super().move_forward
-        self.step+=1
+    def __init__(self, width: int, height: int, enemy_pos: tuple):
+        super().__init__(width, height, enemy_pos)
+        self.step: int = 0
+
+    def move_forward(self) -> tuple[int, int]:
+        self.step += 1
+        new_pos = super().move_forward
         return new_pos
-    def distance_to_enemy(self)->int:
-        robot_x,robot_y=self.current_pos
-        enemy_x,enemy_y=self.enemy_pos
+
+    def distance_to_enemy(self) -> int:
+        robot_x, robot_y = self.current_pos
+        enemy_x, enemy_y = self.enemy_pos
         return abs(robot_x-enemy_x) + abs(robot_y-enemy_y)
-
-    
-        
-
+# TODO: Question 6
