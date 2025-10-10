@@ -50,15 +50,16 @@ class Grid():
         pass  # TODO: Question 1
 
     def move_forward(self) -> Tuple[int, int]:  # type: ignore
-        a,b=self.current_pos
+        x,y=self.current_pos
         if self.current_direction==Facing.RIGHT:
-            self._current_pos: tuple = (a+1,b)
+            new_pos: tuple = (x+1,y)
         elif self.current_direction==Facing.LEFT:
-            self._current_pos: tuple = (a-1,b)
+            new_pos: tuple = (x-1,y)
         elif self.current_direction==Facing.UP:
-            self._current_pos: tuple = (a,b+1)
+            new_pos: tuple = (x,y+1)
         else: 
-            self._current_pos: tuple = (a,b-1)
+            new_pos: tuple = (x,y-1)
+        self._current_pos=new_pos
         return self._current_pos
         
         
