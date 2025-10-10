@@ -35,8 +35,8 @@ class Grid():
             raise TypeError
         x=int(value[0])
         y=int(value[1])
-        x=max(0,min(x,self.width-1))
-        y=max(0,min(y,self.height-1))
+        x=max(0,min(x,self.width))
+        y=max(0,min(y,self.height))
         self._current_pos = (x,y)
       
         """current_pos 属性的 setter（作为第 1 题留空）
@@ -106,6 +106,7 @@ class Grid():
     def find_enemy(self) -> bool:  # type: ignore
         if self.current_pos==self.enemy_pos :
             return True
+        return False
         
         '''
         如果找到敌人（机器人和敌人坐标一致)，就返回true
@@ -165,7 +166,7 @@ class AdvancedGrid(Grid):
         super().__init__(width,height,enemy_pos)
         self.step: int=0
     def move_forward(self)->tuple[int,int]:
-        new_pos=super.move_forward()
+        new_pos=super().move_forward
         self.step+=1
         return new_pos
     def distance_to_enemy(self)->int:
