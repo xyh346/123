@@ -35,8 +35,8 @@ class Grid():
             raise TypeError
         x=int(value[0])
         y=int(value[1])
-        x=max(0,min(x,self.width))
-        y=max(0,min(y,self.height))
+        x=max(0,min(x,self.width-1))
+        y=max(0,min(y,self.height-1))
         self._current_pos = (x,y)
       
         """current_pos 属性的 setter（作为第 1 题留空）
@@ -107,7 +107,7 @@ class Grid():
             return True
         
         '''
-        如果找到敌人（机器人和敌人坐标一致），就返回true
+        如果找到敌人（机器人和敌人坐标一致)，就返回true
         '''
         pass  # TODO: Question 4
 
