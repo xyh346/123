@@ -31,14 +31,17 @@ class Grid():
 
     @current_pos.setter
     def current_pos(self, value: tuple[int, int]) -> None:
-        if not isinstance(value, tuple) or len(value) != 2:
+        try:
+            if not isinstance(value, tuple) or len(value) != 2:
+                raise TypeError
+            else:
+                x = int(value[0])
+                y = int(value[1])
+                x = max(0, min(x, self.width))
+                y = max(0, min(y, self.height))
+                self._current_pos = (x, y)
+        except:
             raise TypeError
-        x = int(value[0])
-        y = int(value[1])
-        x = max(0, min(x, self.width))
-        y = max(0, min(y, self.height))
-        self._current_pos = (x, y)
-
         """current_pos 属性的 setter（作为第 1 题留空）
 
         要求：
@@ -59,8 +62,8 @@ class Grid():
             new_pos: tuple = (x, y+1)
         else:
             new_pos: tuple = (x, y-1)
-        self._current_pos = new_pos
-        return self._current_pos
+        self.current_pos = new_pos
+        return self.current_pos
 
         '''
         让机器人向当前方向走一格
@@ -119,7 +122,7 @@ class Grid():
     def get_position_at_step(self, step: int) -> tuple:  # type: ignore
         return self.position_history.get(step, None)
 
-        
+
 """
 在这里你需要实现 AdvancedGrid 类，继承自 Grid 类，并添加以下功能：
 1. 追踪移动步数
@@ -147,15 +150,15 @@ class Grid():
 class AdvancedGrid(Grid):
     def __init__(self, width: int, height: int, enemy_pos: tuple):
         super().__init__(width, height, enemy_pos)
-        self.step: int = 0
+        self.steps = 0
 
     def move_forward(self) -> tuple[int, int]:
-        self.step += 1
-        new_pos = super().move_forward
+        self.steps += 1
+        new_pos = super().move_forward()
         return new_pos
 
     def distance_to_enemy(self) -> int:
-        robot_x, robot_y = self.current_pos
-        enemy_x, enemy_y = self.enemy_pos
+        (robot_x, robot_y) = self.current_pos
+        (enemy_x, enemy_y) = self.enemy_pos
         return abs(robot_x-enemy_x) + abs(robot_y-enemy_y)
 # TODO: Question 6
